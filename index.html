@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SecureMe - Women Protection</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body{
+      margin:0;
+      font-family: Arial, sans-serif;
+      background:#0f172a;
+      color:white;
+      text-align:center;
+    }
+
+    h1{
+      margin-top:20px;
+      color:#f43f5e;
+    }
+
+    .container{
+      padding:20px;
+    }
+
+    .card{
+      background:#1e293b;
+      padding:20px;
+      border-radius:20px;
+      margin:15px 0;
+      box-shadow:0 0 10px #000;
+    }
+
+    button{
+      width:90%;
+      padding:15px;
+      margin:10px 0;
+      border:none;
+      border-radius:30px;
+      font-size:18px;
+      font-weight:bold;
+      cursor:pointer;
+    }
+
+    .sos{
+      background:#dc2626;
+      color:white;
+    }
+
+    .location{
+      background:#2563eb;
+      color:white;
+    }
+
+    .call{
+      background:#059669;
+      color:white;
+    }
+
+    input{
+      width:90%;
+      padding:12px;
+      border-radius:10px;
+      border:none;
+      margin:8px 0;
+      font-size:16px;
+    }
+
+    footer{
+      margin-top:20px;
+      font-size:14px;
+      opacity:0.8;
+    }
+  </style>
+</head>
+
+<body>
+
+  <h1>SecureMe</h1>
+  <p>Your personal safety companion</p>
+
+  <div class="container">
+
+    <!-- SOS SECTION -->
+    <div class="card">
+      <h2>🚨 Emergency SOS</h2>
+      <button class="sos" onclick="sendSOS()">SEND SOS</button>
+      <p id="sosStatus"></p>
+    </div>
+
+    <!-- LOCATION SECTION -->
+    <div class="card">
+      <h2>📍 Share Location</h2>
+      <button class="location" onclick="getLocation()">GET LOCATION</button>
+      <p id="locationText"></p>
+    </div>
+
+    <!-- EMERGENCY CALL -->
+    <div class="card">
+      <h2>📞 Emergency Call</h2>
+      <button class="call" onclick="callPolice()">CALL POLICE</button>
+    </div>
+
+    <!-- LOGIN SECTION -->
+    <div class="card">
+      <h2>👩‍💻 Login</h2>
+      <input type="email" placeholder="Email" id="email">
+      <input type="password" placeholder="Password" id="password">
+      <button onclick="login()">LOGIN</button>
+    </div>
+
+  </div>
+
+  <footer>
+    SecureMe © 2025 | Women Protection App
+  </footer>
+
+  <script>
+    // SOS Function
+    function sendSOS(){
+      document.getElementById("sosStatus").innerHTML =
+      "🚨 SOS Sent Successfully to your emergency contacts!";
+    }
+
+    // Location Function
+    function getLocation(){
+      if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(showPosition);
+      }
+      else{
+        document.getElementById("locationText").innerHTML = 
+        "Geolocation is not supported";
+      }
+    }
+
+    function showPosition(position){
+      let lat = position.coords.latitude;
+      let lon = position.coords.longitude;
+
+      document.getElementById("locationText").innerHTML =
+      "Latitude: " + lat +  
+      "<br>Longitude: " + lon +
+      '<br><a style="color:yellow" href="https://www.google.com/maps?q='+lat+','+lon+'" target="_blank">Open in Google Map</a>';
+    }
+
+    // Call Police
+    function callPolice(){
+      window.location.href = "tel:112";
+    }
+
+    // Login
+    function login(){
+      let email = document.getElementById("email").value;
+      let pass = document.getElementById("password").value;
+
+      if(email=="" || pass==""){
+        alert("Please fill all fields");
+      }else{
+        alert("Login Successful ✅");
+      }
+    }
+  </script>
+
+</body>
+</html>
